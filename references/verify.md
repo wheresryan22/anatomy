@@ -176,6 +176,23 @@ node ../../scripts/drive.mjs page-light.html '[["orbit", "shots/orbit.png", 0, 3
 - [ ] Every shader anchored to its group follows it at 0.1° steps; world effects don't turn; ink stops at occluding strokes (8× crop where a cover mask meets a part).
 - [ ] Budgets measured at 1440 and 390 × 4, with the half-rate lever if a dense figure needs it.
 
+## Record
+Use `scripts/record.mjs` when someone wants the figure as a video, a GIF or a frame sequence. Don't build it from a long list of `drive.mjs` shots with a seek hook in the page.
+
+```sh
+node scripts/record.mjs page.html --out shots/figure.mp4 --seconds 8
+node scripts/record.mjs page-light.html --out shots/figure.gif --seconds 4 --fps 15 --scale 1
+node scripts/record.mjs page.html --out shots/ignite.webm --events events.json --lead 1
+node scripts/record.mjs page.html --out shots/frames
+```
+
+Before the page loads, it replaces `requestAnimationFrame`, `performance.now`, `Date.now`, `setTimeout` and `setInterval` with a clock that moves exactly `1000/fps` ms between captures. Follows, springs, idle tours and WebGL envelopes play at their true speed however long each capture takes. CSS transitions and keyframes are not on that clock.
+
+- `--events` is a JSON list of `[seconds, action, ...args]` on that clock: `click`, `move` and `key` take `drive.mjs`'s arguments, and `eval` runs JS. `[[0.5, "key", "i"]]` ignites the Raptor half a second in.
+- `--lead` runs the clock before the first frame so it starts settled. `--select` and `--region` film one element or a crop of it. `--theme`, `--no-webgl` and `--preload` work as in `drive.mjs`; record the `-light.html` page for light.
+- Video needs ffmpeg on `PATH` or `FFMPEG_PATH`. A folder for `--out` writes only frames.
+- Read a few frames of the result, for example `ffmpeg -i shots/figure.mp4 -vf "select=eq(n,60)" -frames:v 1 shots/f60.png`. For a clean loop, make `--seconds` the tour's period.
+
 ## Close-ups
 The owner found the Raptor's faults on a close-up of the light theme: cables over the main duct, a stepped bell, bolt rows that stopped dead. Shoot that close-up yourself, everywhere, before anyone else does.
 
