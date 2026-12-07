@@ -283,6 +283,7 @@ anatomy/
 ├── scripts/                  headless Chrome checks and build helpers
 │   ├── capture.mjs           screenshots and close-ups
 │   ├── drive.mjs             scripted sessions and contact sheets
+│   ├── record.mjs            video and GIF of a figure, frame by frame
 │   ├── lines.mjs             the line-end check (with line-ends.mjs)
 │   ├── inline-kit.mjs        the kit as source, to inline into a standalone page
 │   ├── turn-check.mjs        3D checks in the browser (with turn-fidelity.mjs)
